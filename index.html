@@ -67,15 +67,18 @@ const upgrades=[
 ];
 const fmt=n=>Math.floor(n).toLocaleString('ko-KR');
 const cost=u=>Math.floor(u.base*Math.pow(u.growth,s[u.key]));
-const multiplier=1+s.rebirths*.5+s.pets*.1+s.multLevel*.25;
-const cpc= (1+s.clickLevel)*multiplier;
-const cps=s.autoLevel*multiplier;
+let multiplier=1+s.rebirths*.5+s.pets*.1+s.multLevel*.25;
+let cpc=(1+s.clickLevel)*multiplier;
+let cps=s.autoLevel*multiplier;
 const regionData=[{name:'🌱 초원 제국',need:0},{name:'🏜️ 사막 제국',need:1000},{name:'🌋 화산 제국',need:10000},{name:'🌌 우주 제국',need:100000},{name:'👑 은하 제국',need:1000000}];
 function region(){let r=regionData[0];for(const x of regionData)if(s.total>=x.need)r=x;return r}
 function save(){localStorage.setItem('clickEmpireSave',JSON.stringify(s))}
 function addCoins(n){s.coins+=n;s.total+=n}
 function notify(t){document.getElementById('notice').textContent=t;setTimeout(()=>{document.getElementById('notice').textContent=''},1800)}
 function render(){
+ multiplier=1+s.rebirths*.5+s.pets*.1+s.multLevel*.25;
+ cpc=(1+s.clickLevel)*multiplier;
+ cps=s.autoLevel*multiplier;
  document.getElementById('coins').textContent=fmt(s.coins);
  document.getElementById('bigCoins').textContent=fmt(s.coins);
  document.getElementById('cps').textContent=fmt(cps);
@@ -85,7 +88,7 @@ function render(){
  const prev=region().need, progress=Math.min(100,Math.max(0,(s.total-prev)/(next.need-prev)*100));
  document.getElementById('progressBar').style.width=progress+'%';
  document.getElementById('nextRegion').textContent=s.total>=1000000?'모든 지역 해금 완료!':`다음 지역까지 누적 ${fmt(next.need-s.total)} 코인`;
- document.getElementById('shop').innerHTML=upgrades.map(u=>{let c=cost(u);return `<div class="item"><div><h3>${u.name} <span style="color:#9eaccb">Lv.${s[u.key]}</span></h3><p>${u.desc}</p><div class="price">🪙 ${fmt(c)}</div></div><button class="buy" ${s.coins<c?'disabled':''} onclick="buy('${u.key}')">구매</button></div>`}).join('');
+ document.getElementById('shop').innerHTML=upgrades.map(u=>{let c=cost(u);return `<div class="item"><div><h3>${u.name} <span style="color:#9eaccb">Lv.${s[u.key]}</span></h3><p>${u.desc}</p><div class="price">🪙 ${fmt(c)}</div></div><button class="buy" ${s.coins<c?'disabled':''} data-upgrade="${u.key}">구매</button></div>`}).join('');
  const rebirthNeed=100000*(s.rebirths+1);
  document.getElementById('rebirthInfo').textContent=`누적 코인 ${fmt(s.total)} / ${fmt(rebirthNeed)} · 환생 보너스 +${s.rebirths*50}%`;
  document.getElementById('rebirthBtn').disabled=s.total<rebirthNeed;
@@ -93,7 +96,8 @@ function render(){
  document.getElementById('petBtn').textContent=`펫 구매 · ${fmt(5000*Math.pow(2,s.pets))} 코인`;
  document.getElementById('petBtn').disabled=s.coins<5000*Math.pow(2,s.pets);
 }
-function buy(key){let u=upgrades.find(x=>x.key===key),c=cost(u);if(s.coins<c)return;s.coins-=c;s[key]++;notify(`${u.name} 업그레이드 완료!`);save();render()}
+function buy(key){let u=upgrades.find(x=>x.key===key);if(!u)return;let c=cost(u);if(s.coins<c){notify('코인이 부족해요!');return;}s.coins-=c;s[key]++;notify(`${u.name} 강화 완료!`);save();render()}
+document.getElementById('shop').addEventListener('click',e=>{const b=e.target.closest('[data-upgrade]');if(b&&!b.disabled)buy(b.dataset.upgrade)});
 document.getElementById('clickBtn').addEventListener('click',()=>{addCoins(cpc);render();save()});
 document.getElementById('rebirthBtn').addEventListener('click',()=>{let need=100000*(s.rebirths+1);if(s.total<need)return;if(!confirm('환생하면 코인과 업그레이드가 초기화됩니다. 환생할까요?'))return;s.rebirths++;s.coins=0;s.total=0;s.clickLevel=0;s.autoLevel=0;s.multLevel=0;notify('환생 성공! 영구 보너스 획득!');save();render()});
 document.getElementById('petBtn').addEventListener('click',()=>{let c=5000*Math.pow(2,s.pets);if(s.coins<c)return;s.coins-=c;s.pets++;notify('황금 펫을 얻었어요!');save();render()});
