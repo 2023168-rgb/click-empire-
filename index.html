@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클릭 제국</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d32;--panel2:#202b46;--text:#f2f5ff;--muted:#9eaccb;--gold:#ffd45a;--blue:#73a7ff;--green:#68e0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2c50 0,#0b1020 58%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:auto;padding:22px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:clamp(24px,4vw,36px);font-weight:900;letter-spacing:-1px}.brand span{color:var(--gold)}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#121a2d;border:1px solid #2b3855;border-radius:14px;padding:10px 15px;min-width:120px}.stat small{display:block;color:var(--muted);font-size:12px}.stat b{font-size:20px;color:var(--gold)}
+.layout{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;margin-top:22px}.panel{background:linear-gradient(160deg,#18233a,#11182a);border:1px solid #2b3855;border-radius:22px;padding:20px;box-shadow:0 12px 30px #0003}.center{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:400px}.region{color:var(--blue);font-weight:700;margin-bottom:8px}.coin{font-size:clamp(35px,7vw,58px);font-weight:950;color:var(--gold);letter-spacing:-2px}.sub{color:var(--muted);margin-top:3px}.clicker{width:min(230px,65vw);height:min(230px,65vw);border-radius:50%;border:7px solid #ffdf83;background:radial-gradient(circle at 35% 25%,#fff2b2,#ffb72d 45%,#c96b16 100%);box-shadow:0 0 0 12px #ffbd3020,0 18px 30px #0005;cursor:pointer;font-size:70px;transition:transform .08s,filter .15s;margin:25px 0}.clicker:hover{filter:brightness(1.08)}.clicker:active{transform:scale(.94)}.clickhint{color:var(--muted);font-size:13px}.progress{height:10px;background:#0b1020;border-radius:20px;overflow:hidden;margin:15px 0 5px}.progress div{height:100%;width:0;background:linear-gradient(90deg,#6fa6ff,#8b7bff);transition:width .2s}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sectionhead h2{margin:0;font-size:20px}.tag{font-size:12px;color:var(--green);background:#68e0b01a;padding:5px 9px;border-radius:99px}.shop{display:grid;gap:10px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#202b46;border:1px solid #334260;border-radius:15px;padding:13px}.item h3{margin:0 0 3px;font-size:15px}.item p{margin:0;color:var(--muted);font-size:12px}.item .price{color:var(--gold);font-weight:800;font-size:13px;margin-top:5px}.buy{background:linear-gradient(135deg,#ffd45a,#ffad32);color:#342100;border:0;border-radius:10px;padding:10px 12px;font-weight:900;cursor:pointer;min-width:82px}.buy:disabled{opacity:.35;cursor:not-allowed}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.action{background:#202b46;border:1px solid #334260;border-radius:15px;padding:15px}.action h3{margin:0 0 5px}.action p{color:var(--muted);font-size:13px;margin:0 0 12px}.secondary{background:#334260;color:white;border:1px solid #506184;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}.notice{min-height:22px;color:var(--green);font-size:13px;margin-top:12px}.footer{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:12px;margin-top:18px}.reset{color:#ff9d9d;background:transparent;border:1px solid #70444d;border-radius:9px;padding:8px 10px;cursor:pointer}
+@media(max-width:760px){.layout,.bottom{grid-template-columns:1fr}.center{min-height:330px}.panel{padding:16px}.stats{width:100%}.stat{flex:1;min-width:95px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">🪙 클릭 <span>제국</span></div>
+    <div class="stats">
+      <div class="stat"><small>보유 코인</small><b id="coins">0</b></div>
+      <div class="stat"><small>초당 수익</small><b id="cps">0</b></div>
+      <div class="stat"><small>클릭당 수익</small><b id="cpc">1</b></div>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="panel center">
+      <div class="region" id="region">🌱 초원 제국</div>
+      <div class="coin" id="bigCoins">0</div>
+      <div class="sub">코인을 모아 제국을 확장하세요</div>
+      <button class="clicker" id="clickBtn" aria-label="코인 클릭">🪙</button>
+      <div class="clickhint">버튼을 클릭할수록 부자가 됩니다!</div>
+      <div style="width:100%;max-width:330px">
+        <div class="progress"><div id="progressBar"></div></div>
+        <div class="clickhint" id="nextRegion">다음 지역까지 1,000 코인</div>
+      </div>
+      <div class="notice" id="notice"></div>
+    </section>
+    <section class="panel">
+      <div class="sectionhead"><h2>🛠️ 업그레이드</h2><span class="tag">강화하기</span></div>
+      <div class="shop" id="shop"></div>
+    </section>
+  </main>
+  <section class="bottom">
+    <div class="panel action">
+      <h3>🔁 제국 환생</h3>
+      <p>코인을 초기화하고 영구 클릭 보너스를 얻어요. 환생할수록 더 강해집니다.</p>
+      <div class="sub" id="rebirthInfo">환생 조건: 100,000 코인 누적 획득</div>
+      <button class="secondary" id="rebirthBtn" style="margin-top:12px">환생하기</button>
+    </div>
+    <div class="panel action">
+      <h3>🐾 황금 펫</h3>
+      <p>펫은 모든 코인 수익을 10%씩 올려줍니다. 펫은 코인으로 구매할 수 있어요.</p>
+      <div class="sub" id="petInfo">보유 펫: 0마리 · 보너스 +0%</div>
+      <button class="secondary" id="petBtn" style="margin-top:12px">펫 구매 · 5,000 코인</button>
+    </div>
+  </section>
+  <div class="footer"><span>자동 저장됨 · 이 브라우저에 진행 상황 저장</span><button class="reset" id="resetBtn">데이터 초기화</button></div>
+</div>
+<script>
+const defaults={coins:0,total:0,clickLevel:0,autoLevel:0,multLevel:0,rebirths:0,pets:0};
+let s={...defaults};
+try{const saved=JSON.parse(localStorage.getItem('clickEmpireSave'));if(saved)s={...s,...saved}}catch(e){}
+const upgrades=[
+ {key:'clickLevel',name:'👆 클릭 파워',desc:'클릭당 코인 +1',base:25,growth:1.65},
+ {key:'autoLevel',name:'🤖 자동 수집기',desc:'초당 코인 +1',base:100,growth:1.8},
+ {key:'multLevel',name:'✨ 황금 터치',desc:'전체 수익 +25%',base:500,growth:2.15}
+];
+const fmt=n=>Math.floor(n).toLocaleString('ko-KR');
+const cost=u=>Math.floor(u.base*Math.pow(u.growth,s[u.key]));
+const multiplier=1+s.rebirths*.5+s.pets*.1+s.multLevel*.25;
+const cpc= (1+s.clickLevel)*multiplier;
+const cps=s.autoLevel*multiplier;
+const regionData=[{name:'🌱 초원 제국',need:0},{name:'🏜️ 사막 제국',need:1000},{name:'🌋 화산 제국',need:10000},{name:'🌌 우주 제국',need:100000},{name:'👑 은하 제국',need:1000000}];
+function region(){let r=regionData[0];for(const x of regionData)if(s.total>=x.need)r=x;return r}
+function save(){localStorage.setItem('clickEmpireSave',JSON.stringify(s))}
+function addCoins(n){s.coins+=n;s.total+=n}
+function notify(t){document.getElementById('notice').textContent=t;setTimeout(()=>{document.getElementById('notice').textContent=''},1800)}
+function render(){
+ document.getElementById('coins').textContent=fmt(s.coins);
+ document.getElementById('bigCoins').textContent=fmt(s.coins);
+ document.getElementById('cps').textContent=fmt(cps);
+ document.getElementById('cpc').textContent=fmt(cpc);
+ document.getElementById('region').textContent=region().name;
+ const next=regionData.find(x=>x.need>s.total)||{need:10000000,name:'최종 지역'};
+ const prev=region().need, progress=Math.min(100,Math.max(0,(s.total-prev)/(next.need-prev)*100));
+ document.getElementById('progressBar').style.width=progress+'%';
+ document.getElementById('nextRegion').textContent=s.total>=1000000?'모든 지역 해금 완료!':`다음 지역까지 누적 ${fmt(next.need-s.total)} 코인`;
+ document.getElementById('shop').innerHTML=upgrades.map(u=>{let c=cost(u);return `<div class="item"><div><h3>${u.name} <span style="color:#9eaccb">Lv.${s[u.key]}</span></h3><p>${u.desc}</p><div class="price">🪙 ${fmt(c)}</div></div><button class="buy" ${s.coins<c?'disabled':''} onclick="buy('${u.key}')">구매</button></div>`}).join('');
+ const rebirthNeed=100000*(s.rebirths+1);
+ document.getElementById('rebirthInfo').textContent=`누적 코인 ${fmt(s.total)} / ${fmt(rebirthNeed)} · 환생 보너스 +${s.rebirths*50}%`;
+ document.getElementById('rebirthBtn').disabled=s.total<rebirthNeed;
+ document.getElementById('petInfo').textContent=`보유 펫: ${s.pets}마리 · 보너스 +${s.pets*10}%`;
+ document.getElementById('petBtn').textContent=`펫 구매 · ${fmt(5000*Math.pow(2,s.pets))} 코인`;
+ document.getElementById('petBtn').disabled=s.coins<5000*Math.pow(2,s.pets);
+}
+function buy(key){let u=upgrades.find(x=>x.key===key),c=cost(u);if(s.coins<c)return;s.coins-=c;s[key]++;notify(`${u.name} 업그레이드 완료!`);save();render()}
+document.getElementById('clickBtn').addEventListener('click',()=>{addCoins(cpc);render();save()});
+document.getElementById('rebirthBtn').addEventListener('click',()=>{let need=100000*(s.rebirths+1);if(s.total<need)return;if(!confirm('환생하면 코인과 업그레이드가 초기화됩니다. 환생할까요?'))return;s.rebirths++;s.coins=0;s.total=0;s.clickLevel=0;s.autoLevel=0;s.multLevel=0;notify('환생 성공! 영구 보너스 획득!');save();render()});
+document.getElementById('petBtn').addEventListener('click',()=>{let c=5000*Math.pow(2,s.pets);if(s.coins<c)return;s.coins-=c;s.pets++;notify('황금 펫을 얻었어요!');save();render()});
+document.getElementById('resetBtn').addEventListener('click',()=>{if(!confirm('저장된 게임 데이터를 전부 삭제할까요?'))return;s={...defaults};save();render();notify('데이터 초기화 완료')});
+setInterval(()=>{if(cps>0){addCoins(cps);render();save()}},1000);
+render();
+</script>
+</body>
+</html>
