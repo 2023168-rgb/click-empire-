@@ -1,109 +1,37 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>클릭 제국</title>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101323"><title>CLICK EMPIRE // 클릭 제국</title>
 <style>
-:root{--bg:#0b1020;--panel:#151d32;--panel2:#202b46;--text:#f2f5ff;--muted:#9eaccb;--gold:#ffd45a;--blue:#73a7ff;--green:#68e0b0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2c50 0,#0b1020 58%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;min-height:100vh}
-.wrap{max-width:1100px;margin:auto;padding:22px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:clamp(24px,4vw,36px);font-weight:900;letter-spacing:-1px}.brand span{color:var(--gold)}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#121a2d;border:1px solid #2b3855;border-radius:14px;padding:10px 15px;min-width:120px}.stat small{display:block;color:var(--muted);font-size:12px}.stat b{font-size:20px;color:var(--gold)}
-.layout{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;margin-top:22px}.panel{background:linear-gradient(160deg,#18233a,#11182a);border:1px solid #2b3855;border-radius:22px;padding:20px;box-shadow:0 12px 30px #0003}.center{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:400px}.region{color:var(--blue);font-weight:700;margin-bottom:8px}.coin{font-size:clamp(35px,7vw,58px);font-weight:950;color:var(--gold);letter-spacing:-2px}.sub{color:var(--muted);margin-top:3px}.clicker{width:min(230px,65vw);height:min(230px,65vw);border-radius:50%;border:7px solid #ffdf83;background:radial-gradient(circle at 35% 25%,#fff2b2,#ffb72d 45%,#c96b16 100%);box-shadow:0 0 0 12px #ffbd3020,0 18px 30px #0005;cursor:pointer;font-size:70px;transition:transform .08s,filter .15s;margin:25px 0}.clicker:hover{filter:brightness(1.08)}.clicker:active{transform:scale(.94)}.clickhint{color:var(--muted);font-size:13px}.progress{height:10px;background:#0b1020;border-radius:20px;overflow:hidden;margin:15px 0 5px}.progress div{height:100%;width:0;background:linear-gradient(90deg,#6fa6ff,#8b7bff);transition:width .2s}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sectionhead h2{margin:0;font-size:20px}.tag{font-size:12px;color:var(--green);background:#68e0b01a;padding:5px 9px;border-radius:99px}.shop{display:grid;gap:10px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#202b46;border:1px solid #334260;border-radius:15px;padding:13px}.item h3{margin:0 0 3px;font-size:15px}.item p{margin:0;color:var(--muted);font-size:12px}.item .price{color:var(--gold);font-weight:800;font-size:13px;margin-top:5px}.buy{background:linear-gradient(135deg,#ffd45a,#ffad32);color:#342100;border:0;border-radius:10px;padding:10px 12px;font-weight:900;cursor:pointer;min-width:82px}.buy:disabled{opacity:.35;cursor:not-allowed}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.action{background:#202b46;border:1px solid #334260;border-radius:15px;padding:15px}.action h3{margin:0 0 5px}.action p{color:var(--muted);font-size:13px;margin:0 0 12px}.secondary{background:#334260;color:white;border:1px solid #506184;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}.notice{min-height:22px;color:var(--green);font-size:13px;margin-top:12px}.footer{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:12px;margin-top:18px}.reset{color:#ff9d9d;background:transparent;border:1px solid #70444d;border-radius:9px;padding:8px 10px;cursor:pointer}
-@media(max-width:760px){.layout,.bottom{grid-template-columns:1fr}.center{min-height:330px}.panel{padding:16px}.stats{width:100%}.stat{flex:1;min-width:95px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand">🪙 클릭 <span>제국</span></div>
-    <div class="stats">
-      <div class="stat"><small>보유 코인</small><b id="coins">0</b></div>
-      <div class="stat"><small>초당 수익</small><b id="cps">0</b></div>
-      <div class="stat"><small>클릭당 수익</small><b id="cpc">1</b></div>
-    </div>
-  </header>
-  <main class="layout">
-    <section class="panel center">
-      <div class="region" id="region">🌱 초원 제국</div>
-      <div class="coin" id="bigCoins">0</div>
-      <div class="sub">코인을 모아 제국을 확장하세요</div>
-      <button class="clicker" id="clickBtn" aria-label="코인 클릭">🪙</button>
-      <div class="clickhint">버튼을 클릭할수록 부자가 됩니다!</div>
-      <div style="width:100%;max-width:330px">
-        <div class="progress"><div id="progressBar"></div></div>
-        <div class="clickhint" id="nextRegion">다음 지역까지 1,000 코인</div>
-      </div>
-      <div class="notice" id="notice"></div>
-    </section>
-    <section class="panel">
-      <div class="sectionhead"><h2>🛠️ 업그레이드</h2><span class="tag">강화하기</span></div>
-      <div class="shop" id="shop"></div>
-    </section>
-  </main>
-  <section class="bottom">
-    <div class="panel action">
-      <h3>🔁 제국 환생</h3>
-      <p>코인을 초기화하고 영구 클릭 보너스를 얻어요. 환생할수록 더 강해집니다.</p>
-      <div class="sub" id="rebirthInfo">환생 조건: 100,000 코인 누적 획득</div>
-      <button class="secondary" id="rebirthBtn" style="margin-top:12px">환생하기</button>
-    </div>
-    <div class="panel action">
-      <h3>🐾 황금 펫</h3>
-      <p>펫은 모든 코인 수익을 10%씩 올려줍니다. 펫은 코인으로 구매할 수 있어요.</p>
-      <div class="sub" id="petInfo">보유 펫: 0마리 · 보너스 +0%</div>
-      <button class="secondary" id="petBtn" style="margin-top:12px">펫 구매 · 5,000 코인</button>
-    </div>
-  </section>
-  <div class="footer"><span>자동 저장됨 · 이 브라우저에 진행 상황 저장</span><button class="reset" id="resetBtn">데이터 초기화</button></div>
-</div>
+:root{--bg:#0c0f1c;--card:#171b2c;--card2:#20263b;--line:#303954;--txt:#f4f5ff;--muted:#929db9;--gold:#ffd66b;--violet:#a28aff;--green:#65e5b1;--red:#ff7d91}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#30305b 0,#0c0f1c 52%);color:var(--txt);font-family:Inter,system-ui,"Noto Sans KR",sans-serif;min-height:100vh}.app{max-width:1180px;margin:auto;padding:22px 16px 35px}.header{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.logo{font-size:25px;font-weight:1000;letter-spacing:-1px}.logo em{color:var(--gold);font-style:normal}.eyebrow{color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:800}.wallet{display:flex;gap:9px;flex-wrap:wrap}.walletbox{background:#171b2c;border:1px solid var(--line);border-radius:13px;padding:10px 15px;min-width:125px}.walletbox span{display:block;color:var(--muted);font-size:11px}.walletbox b{font-size:19px;color:var(--gold)}.main{display:grid;grid-template-columns:1fr 1.05fr;gap:16px;margin-top:20px}.card{background:linear-gradient(145deg,#1a2033,#121625);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 14px 40px #0003}.hero{text-align:center;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;min-height:500px}.hero:before{content:"";position:absolute;width:280px;height:280px;background:#a28aff1c;filter:blur(65px);top:80px;pointer-events:none}.rank{position:relative;background:#a28aff1c;color:#c8baff;border:1px solid #6d5bb7;border-radius:100px;padding:7px 13px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(32px,6vw,53px);letter-spacing:-2px;margin:17px 0 0;position:relative}.balance{font-size:clamp(24px,4vw,38px);font-weight:900;color:var(--gold);position:relative}.hint{font-size:12px;color:var(--muted);position:relative}.coinbtn{position:relative;margin:28px 0 22px;width:205px;height:205px;max-width:60vw;max-height:60vw;border-radius:50%;border:8px solid #ffe7a0;background:radial-gradient(circle at 32% 25%,#fff5bc,#ffd454 36%,#d98624 75%,#a65318);box-shadow:0 0 0 12px #ffd66b15,0 20px 45px #0008,inset 0 -8px 0 #8d4b16;cursor:pointer;font-size:78px;transition:transform .08s,filter .15s;touch-action:manipulation}.coinbtn:hover{filter:brightness(1.08)}.coinbtn:active{transform:scale(.93)}.coinbtn:focus-visible{outline:3px solid white;outline-offset:6px}.meter{width:100%;max-width:340px;text-align:left}.meterhead{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.bar{height:8px;background:#0b0e18;border-radius:20px;overflow:hidden;margin:8px 0 4px}.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--gold));transition:width .25s}.tabs{display:flex;gap:7px;margin-bottom:17px}.tab{flex:1;border:1px solid var(--line);background:#151a2a;color:var(--muted);border-radius:11px;padding:11px 5px;font-weight:800;cursor:pointer}.tab.active{background:#a28aff22;color:#d4caff;border-color:#8270d3}.headrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.headrow h2{font-size:19px;margin:0}.pill{background:#65e5b11a;color:var(--green);border-radius:30px;padding:5px 9px;font-size:11px;font-weight:800}.shoplist{display:grid;gap:10px}.upgrade{display:flex;align-items:center;gap:12px;padding:13px;background:var(--card2);border:1px solid #303954;border-radius:15px}.uicon{width:45px;height:45px;flex:0 0 45px;border-radius:13px;display:grid;place-items:center;background:#a28aff1c;font-size:22px}.uinfo{flex:1;min-width:0}.uinfo h3{margin:0;font-size:14px}.uinfo p{margin:4px 0;color:var(--muted);font-size:11px}.cost{font-size:12px;color:var(--gold);font-weight:900}.buy{border:0;border-radius:10px;background:linear-gradient(135deg,#ffe18a,#ffb83f);color:#3a2600;padding:11px 13px;font-weight:1000;cursor:pointer;min-width:70px}.buy:disabled{filter:grayscale(1);opacity:.35;cursor:not-allowed}.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.feature{display:flex;gap:13px;align-items:flex-start}.featureicon{font-size:27px}.feature h3{margin:0 0 6px;font-size:16px}.feature p{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.6}.btn2{background:#2b3350;color:#e9eaff;border:1px solid #414e70;border-radius:10px;padding:10px 13px;font-weight:800;cursor:pointer}.btn2:disabled{opacity:.35}.notice{min-height:22px;color:var(--green);font-size:12px;margin-top:12px}.footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:17px;color:var(--muted);font-size:11px}.reset{background:transparent;color:#ff9ba9;border:1px solid #67414c;border-radius:9px;padding:8px 10px;cursor:pointer}.float{position:fixed;pointer-events:none;font-weight:1000;color:#ffe18a;text-shadow:0 2px 10px #000;animation:up .75s ease-out forwards;z-index:5}@keyframes up{to{transform:translateY(-65px);opacity:0}}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#232b42;border:1px solid #4b5b7b;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px #0007;z-index:10;font-size:13px}
+@media(max-width:760px){.main,.lower{grid-template-columns:1fr}.app{padding:14px 11px 25px}.card{padding:16px;border-radius:18px}.hero{min-height:390px}.coinbtn{width:175px;height:175px;font-size:65px;margin:20px 0}.wallet{width:100%}.walletbox{flex:1;min-width:0;padding:9px 11px}.walletbox b{font-size:17px}.logo{font-size:22px}.upgrade{padding:11px}.buy{min-width:60px;padding:10px}.uicon{width:40px;height:40px;flex-basis:40px}}
+</style></head><body><div class="app">
+<header class="header"><div><div class="eyebrow">IDLE CLICKER · BUILD YOUR EMPIRE</div><div class="logo">CLICK <em>EMPIRE</em> 🪙</div></div><div class="wallet"><div class="walletbox"><span>보유 코인</span><b id="coins">0</b></div><div class="walletbox"><span>초당 수익</span><b id="cps">0</b></div><div class="walletbox"><span>클릭 수익</span><b id="cpc">1</b></div></div></header>
+<main class="main"><section class="card hero"><div class="rank" id="region">🌱 초원 개척자</div><h1>코인 채굴</h1><div class="balance" id="heroCoins">0 🪙</div><p class="hint">탭해서 코인을 모으고 제국을 확장하세요</p><button class="coinbtn" id="clickBtn" aria-label="코인 채굴">🪙</button><div class="meter"><div class="meterhead"><span>제국 성장도</span><span id="progressText">0%</span></div><div class="bar"><div id="progress"></div></div><div class="meterhead"><span id="nextRegion">다음 지역까지 1,000</span><span id="levelText">Lv. 1</span></div></div><div class="notice" id="notice"></div></section>
+<section class="card"><div class="tabs"><button class="tab active" data-tab="upgrades">⚡ 강화</button><button class="tab" data-tab="boosts">✨ 부스트</button></div><div class="headrow"><h2 id="shopTitle">강화 연구소</h2><span class="pill" id="shopTag">3개 업그레이드</span></div><div class="shoplist" id="shop"></div></section></main>
+<section class="lower"><div class="card feature"><div class="featureicon">♻️</div><div><h3>제국 재시작</h3><p>현재 진행을 리셋하고 영구적인 클릭 보너스를 얻습니다. 누적 코인이 충분하면 실행할 수 있어요.</p><div class="hint" id="rebirthInfo">환생 조건 100,000 누적 코인</div><button class="btn2" id="rebirthBtn" style="margin-top:12px" disabled>환생하기</button></div></div><div class="card feature"><div class="featureicon">🐣</div><div><h3>코인 펫</h3><p>귀여운 펫이 모든 수익을 올려줍니다. 구매할 때마다 가격은 올라갑니다.</p><div class="hint" id="petInfo">보유 펫 0 · 보너스 +0%</div><button class="btn2" id="petBtn" style="margin-top:12px">펫 구매 · 5,000</button></div></div></section>
+<footer class="footer"><span>자동 저장 · 이 기기의 브라우저에 저장됩니다</span><button class="reset" id="resetBtn">진행 초기화</button></footer></div>
 <script>
-const defaults={coins:0,total:0,clickLevel:0,autoLevel:0,multLevel:0,rebirths:0,pets:0};
-let s={...defaults};
-try{const saved=JSON.parse(localStorage.getItem('clickEmpireSave'));if(saved)s={...s,...saved}}catch(e){}
-const upgrades=[
- {key:'clickLevel',name:'👆 클릭 파워',desc:'클릭당 코인 +1',base:25,growth:1.65},
- {key:'autoLevel',name:'🤖 자동 수집기',desc:'초당 코인 +1',base:100,growth:1.8},
- {key:'multLevel',name:'✨ 황금 터치',desc:'전체 수익 +25%',base:500,growth:2.15}
-];
-const fmt=n=>Math.floor(n).toLocaleString('ko-KR');
-const cost=u=>Math.floor(u.base*Math.pow(u.growth,s[u.key]));
-let multiplier=1+s.rebirths*.5+s.pets*.1+s.multLevel*.25;
-let cpc=(1+s.clickLevel)*multiplier;
-let cps=s.autoLevel*multiplier;
-const regionData=[{name:'🌱 초원 제국',need:0},{name:'🏜️ 사막 제국',need:1000},{name:'🌋 화산 제국',need:10000},{name:'🌌 우주 제국',need:100000},{name:'👑 은하 제국',need:1000000}];
-function region(){let r=regionData[0];for(const x of regionData)if(s.total>=x.need)r=x;return r}
-function save(){localStorage.setItem('clickEmpireSave',JSON.stringify(s))}
-function addCoins(n){s.coins+=n;s.total+=n}
-function notify(t){document.getElementById('notice').textContent=t;setTimeout(()=>{document.getElementById('notice').textContent=''},1800)}
-function render(){
- multiplier=1+s.rebirths*.5+s.pets*.1+s.multLevel*.25;
- cpc=(1+s.clickLevel)*multiplier;
- cps=s.autoLevel*multiplier;
- document.getElementById('coins').textContent=fmt(s.coins);
- document.getElementById('bigCoins').textContent=fmt(s.coins);
- document.getElementById('cps').textContent=fmt(cps);
- document.getElementById('cpc').textContent=fmt(cpc);
- document.getElementById('region').textContent=region().name;
- const next=regionData.find(x=>x.need>s.total)||{need:10000000,name:'최종 지역'};
- const prev=region().need, progress=Math.min(100,Math.max(0,(s.total-prev)/(next.need-prev)*100));
- document.getElementById('progressBar').style.width=progress+'%';
- document.getElementById('nextRegion').textContent=s.total>=1000000?'모든 지역 해금 완료!':`다음 지역까지 누적 ${fmt(next.need-s.total)} 코인`;
- document.getElementById('shop').innerHTML=upgrades.map(u=>{let c=cost(u);return `<div class="item"><div><h3>${u.name} <span style="color:#9eaccb">Lv.${s[u.key]}</span></h3><p>${u.desc}</p><div class="price">🪙 ${fmt(c)}</div></div><button class="buy" ${s.coins<c?'disabled':''} data-upgrade="${u.key}">구매</button></div>`}).join('');
- const rebirthNeed=100000*(s.rebirths+1);
- document.getElementById('rebirthInfo').textContent=`누적 코인 ${fmt(s.total)} / ${fmt(rebirthNeed)} · 환생 보너스 +${s.rebirths*50}%`;
- document.getElementById('rebirthBtn').disabled=s.total<rebirthNeed;
- document.getElementById('petInfo').textContent=`보유 펫: ${s.pets}마리 · 보너스 +${s.pets*10}%`;
- document.getElementById('petBtn').textContent=`펫 구매 · ${fmt(5000*Math.pow(2,s.pets))} 코인`;
- document.getElementById('petBtn').disabled=s.coins<5000*Math.pow(2,s.pets);
-}
-function buy(key){let u=upgrades.find(x=>x.key===key);if(!u)return;let c=cost(u);if(s.coins<c){notify('코인이 부족해요!');return;}s.coins-=c;s[key]++;notify(`${u.name} 강화 완료!`);save();render()}
-document.getElementById('shop').addEventListener('click',e=>{const b=e.target.closest('[data-upgrade]');if(b&&!b.disabled)buy(b.dataset.upgrade)});
-document.getElementById('clickBtn').addEventListener('click',()=>{addCoins(cpc);render();save()});
-document.getElementById('rebirthBtn').addEventListener('click',()=>{let need=100000*(s.rebirths+1);if(s.total<need)return;if(!confirm('환생하면 코인과 업그레이드가 초기화됩니다. 환생할까요?'))return;s.rebirths++;s.coins=0;s.total=0;s.clickLevel=0;s.autoLevel=0;s.multLevel=0;notify('환생 성공! 영구 보너스 획득!');save();render()});
-document.getElementById('petBtn').addEventListener('click',()=>{let c=5000*Math.pow(2,s.pets);if(s.coins<c)return;s.coins-=c;s.pets++;notify('황금 펫을 얻었어요!');save();render()});
-document.getElementById('resetBtn').addEventListener('click',()=>{if(!confirm('저장된 게임 데이터를 전부 삭제할까요?'))return;s={...defaults};save();render();notify('데이터 초기화 완료')});
-setInterval(()=>{if(cps>0){addCoins(cps);render();save()}},1000);
-render();
-</script>
-</body>
-</html>
+const BASE={coins:0,total:0,clickLevel:0,autoLevel:0,multLevel:0,rebirths:0,pets:0,boosts:0};
+let s={...BASE};try{const x=JSON.parse(localStorage.getItem("clickEmpireSaveV2"));if(x)s={...BASE,...x}}catch(e){}
+const items=[{key:"clickLevel",icon:"👆",name:"강철 손가락",desc:"클릭당 기본 코인 +1",base:30,growth:1.55},{key:"autoLevel",icon:"🤖",name:"자동 채굴 드론",desc:"초당 기본 코인 +1",base:120,growth:1.7},{key:"multLevel",icon:"💎",name:"황금 코어",desc:"전체 수익 +20%",base:650,growth:2}];
+const regions=[{name:"🌱 초원 개척자",need:0},{name:"🏜️ 사막 상인",need:1000},{name:"🌋 화산 지배자",need:10000},{name:"🌌 우주 탐험가",need:100000},{name:"👑 은하 황제",need:1000000},{name:"💫 멀티버스 군주",need:10000000}];
+let tab="upgrades",cpc=1,cps=0,mult=1;
+const fmt=n=>Math.floor(n).toLocaleString("ko-KR");
+function calc(){mult=(1+s.rebirths*.5+s.pets*.1+s.multLevel*.2)*(1+s.boosts*.5);cpc=(1+s.clickLevel)*mult;cps=s.autoLevel*mult}
+function region(){let r=regions[0];regions.forEach(x=>{if(s.total>=x.need)r=x});return r}
+function save(){try{localStorage.setItem("clickEmpireSaveV2",JSON.stringify(s))}catch(e){}}
+function add(n){s.coins+=n;s.total+=n}
+function toast(t){const el=document.getElementById("notice");el.textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>el.textContent="",2200)}
+function render(){calc();document.getElementById("coins").textContent=fmt(s.coins);document.getElementById("heroCoins").textContent=fmt(s.coins)+" 🪙";document.getElementById("cps").textContent=fmt(cps);document.getElementById("cpc").textContent=fmt(cpc);document.getElementById("region").textContent=region().name;
+let next=regions.find(x=>x.need>s.total)||{need:100000000};let prev=region().need,pct=next.need===prev?100:Math.max(0,Math.min(100,(s.total-prev)/(next.need-prev)*100));document.getElementById("progress").style.width=pct+"%";document.getElementById("progressText").textContent=Math.floor(pct)+"%";document.getElementById("nextRegion").textContent=s.total>=10000000?"모든 지역 정복!":"다음 지역까지 "+fmt(next.need-s.total);document.getElementById("levelText").textContent="Lv. "+(1+s.rebirths+s.clickLevel+s.autoLevel+s.multLevel);
+document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.getElementById("shopTitle").textContent=tab==="upgrades"?"강화 연구소":"특수 부스트";document.getElementById("shopTag").textContent=tab==="upgrades"?"3개 업그레이드":"영구 보너스";
+if(tab==="upgrades"){document.getElementById("shop").innerHTML=items.map(u=>{let cost=Math.floor(u.base*Math.pow(u.growth,s[u.key]));return '<div class="upgrade"><div class="uicon">'+u.icon+'</div><div class="uinfo"><h3>'+u.name+' <span style="color:var(--muted)">Lv.'+s[u.key]+'</span></h3><p>'+u.desc+'</p><div class="cost">🪙 '+fmt(cost)+'</div></div><button class="buy" '+(s.coins<cost?'disabled':'')+' data-buy="'+u.key+'">구매</button></div>'}).join("")}else{document.getElementById("shop").innerHTML='<div class="upgrade"><div class="uicon">⚡</div><div class="uinfo"><h3>더블 코인 부스트</h3><p>전체 수익 영구 +50% · 구매마다 강화</p><div class="cost">🪙 '+fmt(2500*Math.pow(3,s.boosts))+'</div></div><button class="buy" '+(s.coins<2500*Math.pow(3,s.boosts)?'disabled':'')+' id="boostBuy">구매</button></div><div class="upgrade"><div class="uicon">🎁</div><div class="uinfo"><h3>클릭 보너스</h3><p>클릭 수익 +25% 영구 증가</p><div class="cost">🪙 '+fmt(1200*Math.pow(2.3,s.boosts))+'</div></div><button class="buy" '+(s.coins<1200*Math.pow(2.3,s.boosts)?'disabled':'')+' id="clickBoost">구매</button></div>'}
+let need=100000*(s.rebirths+1);document.getElementById("rebirthInfo").textContent="누적 "+fmt(s.total)+" / "+fmt(need)+" · 영구 보너스 +"+(s.rebirths*50)+"%";document.getElementById("rebirthBtn").disabled=s.total<need;document.getElementById("petInfo").textContent="보유 펫 "+s.pets+" · 수익 보너스 +"+(s.pets*10)+"%";document.getElementById("petBtn").textContent="펫 구매 · "+fmt(5000*Math.pow(2,s.pets));document.getElementById("petBtn").disabled=s.coins<5000*Math.pow(2,s.pets)}
+function buy(key){let u=items.find(x=>x.key===key);if(!u)return;let cost=Math.floor(u.base*Math.pow(u.growth,s[key]));if(s.coins<cost)return toast("코인이 부족해요!");s.coins-=cost;s[key]++;save();render();toast(u.name+" 강화 완료!")}
+document.getElementById("shop").addEventListener("click",e=>{let b=e.target.closest("[data-buy]");if(b)buy(b.dataset.buy);if(e.target.id==="boostBuy"){let c=2500*Math.pow(3,s.boosts);if(s.coins>=c){s.coins-=c;s.boosts++;save();render();toast("수익 부스트 강화!")}}if(e.target.id==="clickBoost"){let c=1200*Math.pow(2.3,s.boosts);if(s.coins>=c){s.coins-=c;s.clickLevel++;save();render();toast("클릭 보너스 획득!")}}});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;render()}));
+document.getElementById("clickBtn").addEventListener("click",e=>{add(cpc);let f=document.createElement("div");f.className="float";f.textContent="+"+fmt(cpc);f.style.left=e.clientX+"px";f.style.top=e.clientY+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),800);render();save()});
+document.getElementById("rebirthBtn").addEventListener("click",()=>{let n=100000*(s.rebirths+1);if(s.total<n)return;if(!confirm("코인과 강화 레벨을 초기화하고 영구 보너스를 얻을까요?"))return;s.rebirths++;s.coins=0;s.total=0;s.clickLevel=0;s.autoLevel=0;s.multLevel=0;save();render();toast("환생 성공! 영구 보너스 획득!")});
+document.getElementById("petBtn").addEventListener("click",()=>{let c=5000*Math.pow(2,s.pets);if(s.coins<c)return;s.coins-=c;s.pets++;save();render();toast("펫이 수익을 올려줘요!")});
+document.getElementById("resetBtn").addEventListener("click",()=>{if(!confirm("게임 진행을 완전히 초기화할까요?"))return;s={...BASE};save();render();toast("초기화 완료")});
+setInterval(()=>{calc();if(cps>0){add(cps);render();save()}},1000);render();
+</script></body></html>
