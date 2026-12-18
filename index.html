@@ -15,6 +15,37 @@ body{font-family:Inter,"Noto Sans KR",system-ui,sans-serif;background:#090b17;co
 *{border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
 body{font-family:monospace,"Noto Sans KR",system-ui;background:#101525;background-image:linear-gradient(90deg,#ffffff05 1px,transparent 1px),linear-gradient(#ffffff05 1px,transparent 1px);background-size:16px 16px;image-rendering:pixelated}
 .app{max-width:1100px}.logo{font-family:monospace;font-size:28px;letter-spacing:0;color:#f5f6ff;text-shadow:3px 3px #5966a0!important}.logo em{color:#ffdf68;text-shadow:3px 3px #a45a30!important}.eyebrow{letter-spacing:1px}.card{background:#1a2440;border:3px solid #51618a;box-shadow:5px 5px 0 #080c16!important}.walletbox{background:#222e4e;border:2px solid #51618a}.hero:before{display:none}.rank{background:#34325e;color:#d2c8ff;border:2px solid #8276cb;padding:7px 12px}.coinbtn{border:5px solid #fff0a2;background:radial-gradient(circle at 35% 25%,#fff8bf,#ffdf68 45%,#d18a36 80%);box-shadow:0 0 0 4px #111827,5px 5px 0 #080c16!important;image-rendering:pixelated}.coinbtn:active{transform:translate(3px,3px) scale(.97);box-shadow:0 0 0 4px #111827,2px 2px 0 #080c16!important}.bar{border:2px solid #51618a;background:#101525}.bar div{background:repeating-linear-gradient(90deg,#9b8cff 0 12px,#75f0b9 12px 24px)}.tab{background:#222e4e;border:2px solid #51618a;color:#a4b3d4}.tab.active{background:#484078;color:#f2edff;border-color:#a99aff}.upgrade,.facilitybox,.rankrow{background:#222e4e;border:2px solid #51618a}.uicon{background:#34325e;border:2px solid #8276cb}.buy{background:#ffdf68;color:#33230a;border:3px solid #fff0a2;border-bottom-color:#b8792b;border-right-color:#b8792b;font-family:monospace;font-weight:900}.buy:active{transform:translate(2px,2px);border-bottom-width:1px;border-right-width:1px}.btn2{background:#34325e;border:2px solid #8276cb;color:#f2edff}.pill{background:#293d4d;border:1px solid #75f0b9;color:#75f0b9}.cost{color:#ffdf68}.float{font-family:monospace;font-size:20px;color:#ffdf68;text-shadow:2px 2px #9a5726!important}.toast{background:#222e4e;border:3px solid #51618a}
+
+/* full pixel-art makeover: chunky 8-bit panels, typography, controls and icons */
+:root{--bg:#101525;--card:#1a2440;--card2:#202b49;--line:#52618b;--txt:#f3f6ff;--muted:#a4b3d4;--gold:#ffdf68;--violet:#9b8cff;--green:#75f0b9}
+body{font-family:"Courier New",monospace;background-color:#101525;background-image:linear-gradient(90deg,#ffffff08 2px,transparent 2px),linear-gradient(#ffffff08 2px,transparent 2px);background-size:16px 16px}
+.app{max-width:1100px;padding:24px 18px 40px}
+.logo{font-family:"Courier New",monospace;letter-spacing:0;font-weight:1000;color:#f3f6ff;text-shadow:3px 3px #465783}
+.logo em{color:#ffdf68;text-shadow:3px 3px #8a4b25}
+.eyebrow{font-family:monospace;letter-spacing:1px;color:#a4b3d4}
+.card,.walletbox,.upgrade,.facilitybox,.rankrow,.tab,.buy,.btn2,.rank,.pill,.toast{border-radius:0!important;border:3px solid #52618b}
+.card{background:#1a2440;box-shadow:6px 6px 0 #080c16!important}
+.walletbox{background:#202b49;box-shadow:4px 4px 0 #080c16!important}
+.hero:before{display:none}
+.rank{background:#34325e;color:#d2c8ff;border-color:#8276cb}
+.coinbtn{font-size:0;border:0!important;border-radius:0!important;background:#ffdf68;clip-path:polygon(25% 0,75% 0,75% 6%,94% 6%,94% 25%,100% 25%,100% 75%,94% 75%,94% 94%,75% 94%,75% 100%,25% 100%,25% 94%,6% 94%,6% 75%,0 75%,0 25%,6% 25%,6% 6%,25% 6%);box-shadow:none!important;position:relative;padding:12px}
+.pixelcoin{display:block;width:78%;height:78%;image-rendering:pixelated;shape-rendering:crispEdges;filter:drop-shadow(4px 4px 0 #8c4a17)}
+.coinbtn:active{transform:translate(3px,3px) scale(.97)}
+.bar{height:12px;border:3px solid #52618b;background:#101525}
+.bar div{background:repeating-linear-gradient(90deg,#9b8cff 0 12px,#75f0b9 12px 24px)}
+.tab{background:#202b49;color:#a4b3d4}
+.tab.active{background:#484078;color:#f2edff;border-color:#a99aff}
+.upgrade,.facilitybox,.rankrow{background:#202b49;box-shadow:4px 4px 0 #080c16!important}
+.uicon,.featureicon{background:#34325e;border:3px solid #8276cb;padding:5px}
+.buy{background:#ffdf68;color:#33230a;border-color:#fff0a2 #b8792b #b8792b #fff0a2;font-family:monospace;font-weight:900;box-shadow:3px 3px 0 #080c16!important}
+.buy:active{transform:translate(3px,3px);box-shadow:none!important}
+.btn2{background:#34325e;border-color:#8276cb;color:#f2edff;box-shadow:3px 3px 0 #080c16!important}
+.pill{background:#293d4d;color:#75f0b9;border-color:#75f0b9}
+.cost,.walletbox b,.balance{color:#ffdf68}
+.float{font-family:monospace;font-size:20px;color:#ffdf68;text-shadow:2px 2px #9a5726}
+.toast{background:#222e4e;box-shadow:4px 4px 0 #080c16!important}
+.reset{border-radius:0!important;border:3px solid #67414c}
+@media(max-width:760px){.app{padding:15px 10px 28px}.card{padding:17px}.coinbtn{width:170px;height:170px}}
 </style></head><body><div class="app">
 <header class="header"><div><div class="eyebrow">IDLE CLICKER · BUILD YOUR EMPIRE</div><div class="logo">CLICK <em>EMPIRE</em> 🪙</div></div><div class="wallet"><div class="walletbox"><span>보유 코인</span><b id="coins">0</b></div><div class="walletbox"><span>초당 수익</span><b id="cps">0</b></div><div class="walletbox"><span>클릭 수익</span><b id="cpc">1</b></div></div></header>
 <main class="main"><section class="card hero"><div class="rank" id="region">🌱 초원 개척자</div><h1>코인 채굴</h1><div class="balance" id="heroCoins">0 🪙</div><p class="hint">탭해서 코인을 모으고 제국을 확장하세요</p><button class="coinbtn" id="clickBtn" aria-label="코인 채굴"><svg class="pixelcoin" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1" width="8" height="1" fill="#fff4a6"/><rect x="2" y="2" width="12" height="1" fill="#fff4a6"/><rect x="1" y="4" width="14" height="8" fill="#ffcf43"/><rect x="2" y="3" width="12" height="1" fill="#ffe978"/><rect x="3" y="2" width="10" height="1" fill="#ffe978"/><rect x="2" y="12" width="12" height="1" fill="#d88924"/><rect x="4" y="13" width="8" height="1" fill="#b8661c"/><rect x="5" y="4" width="2" height="2" fill="#fff5b5"/><rect x="4" y="6" width="2" height="4" fill="#fff5b5"/><rect x="7" y="4" width="4" height="1" fill="#e5a12d"/><rect x="7" y="10" width="4" height="1" fill="#e5a12d"/></svg></button><div class="meter"><div class="meterhead"><span>제국 성장도</span><span id="progressText">0%</span></div><div class="bar"><div id="progress"></div></div><div class="meterhead"><span id="nextRegion">다음 지역까지 1,000</span><span id="levelText">Lv. 1</span></div></div><div class="notice" id="notice"></div></section>
@@ -64,15 +95,3 @@ document.getElementById("resetBtn").addEventListener("click",()=>{if(!confirm("�
 if(!localStorage.getItem("clickEmpirePlayer")){let n=prompt("랭킹에 표시할 닉네임을 정하세요","플레이어");if(n&&n.trim())playerName=n.trim().slice(0,12);localStorage.setItem("clickEmpirePlayer",playerName)}
 setInterval(()=>{calc();if(cps>0){add(cps);render();save()}},1000);render();syncGlobalScore();setInterval(loadGlobalLeaderboard,30000);
 </script></body></html>
-/* genuine chunky pixel-art treatment */
-.pixelcoin{width:78%;height:78%;image-rendering:pixelated;shape-rendering:crispEdges;filter:drop-shadow(4px 4px 0 #8c4a17)}
-.coinbtn{font-size:0;background:#111827;border:0!important;outline:0;box-shadow:0 0 0 5px #111827,5px 5px 0 #080c16!important;padding:12px}
-.coinbtn:before{content:"";position:absolute;inset:0;background:#ffdf68;clip-path:polygon(25% 0,75% 0,75% 6%,94% 6%,94% 25%,100% 25%,100% 75%,94% 75%,94% 94%,75% 94%,75% 100%,25% 100%,25% 94%,6% 94%,6% 75%,0 75%,0 25%,6% 25%,6% 6%,25% 6%);z-index:-1}
-.coinbtn{background:#ffdf68;clip-path:polygon(25% 0,75% 0,75% 6%,94% 6%,94% 25%,100% 25%,100% 75%,94% 75%,94% 94%,75% 94%,75% 100%,25% 100%,25% 94%,6% 94%,6% 75%,0 75%,0 25%,6% 25%,6% 6%,25% 6%)}
-.coinbtn:active{transform:translate(3px,3px) scale(.97)}
-.card,.walletbox,.upgrade,.facilitybox,.rankrow,.tab,.buy,.btn2,.rank,.pill,.toast{border-style:solid;border-width:3px;border-color:#52618b}
-.card{background:#1a2440;box-shadow:6px 6px 0 #080c16!important}
-.upgrade,.facilitybox,.rankrow{background:#202b49;box-shadow:4px 4px 0 #080c16!important}
-.buy{box-shadow:3px 3px 0 #9a6222!important}
-.buy:active{transform:translate(3px,3px);box-shadow:none!important}
-.pixelcoin{display:block}
