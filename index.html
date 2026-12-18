@@ -162,3 +162,13 @@ document.getElementById("resetBtn").addEventListener("click",()=>{if(!confirm("�
 if(!localStorage.getItem("clickEmpirePlayer")){let n=prompt("랭킹에 표시할 닉네임을 정하세요","플레이어");if(n&&n.trim())playerName=n.trim().slice(0,12);localStorage.setItem("clickEmpirePlayer",playerName)}
 setInterval(()=>{calc();if(cps>0){add(cps);render();save()}},1000);render();syncGlobalScore();setInterval(loadGlobalLeaderboard,30000);
 </script></body></html>
+
+<style>
+/* Click feedback: compress in place instead of moving downward */
+.buy:active,.btn2:active,.tab:active,.reset:active{transform:scale(.96)!important;box-shadow:inset 3px 3px 0 #080d17!important;filter:brightness(.78)!important}
+.coinbtn{transform:scale(1)!important;transition:transform 75ms steps(2,end),filter 75ms linear,box-shadow 75ms steps(2,end)!important;}
+.coinbtn:active{transform:scale(.91)!important;filter:brightness(.78) saturate(1.15)!important;box-shadow:inset 10px 10px #b8792a,inset -4px -4px #fff0a4,8px 8px 0 #080d17!important}
+.coinbtn.punch{animation:pixelPress 125ms steps(3,end)!important}
+@keyframes pixelPress{0%{transform:scale(1)}35%{transform:scale(.91);filter:brightness(.78) saturate(1.15)}70%{transform:scale(1.035);filter:brightness(1.12)}100%{transform:scale(1);filter:brightness(1)}}
+.coinbtn:active .pixelcoin,.coinbtn.punch .pixelcoin{filter:brightness(.82)!important}
+</style>
