@@ -172,3 +172,13 @@ setInterval(()=>{calc();if(cps>0){add(cps);render();save()}},1000);render();sync
 @keyframes pixelPress{0%{transform:scale(1)}35%{transform:scale(.91);filter:brightness(.78) saturate(1.15)}70%{transform:scale(1.035);filter:brightness(1.12)}100%{transform:scale(1);filter:brightness(1)}}
 .coinbtn:active .pixelcoin,.coinbtn.punch .pixelcoin{filter:brightness(.82)!important}
 </style>
+
+<style>
+/* Subtle same-color press: no tint/filter, tiny squash and spring-back */
+.coinbtn,.buy,.btn2,.tab,.reset{transition:transform 95ms cubic-bezier(.2,.75,.25,1),box-shadow 95ms ease!important;filter:none!important}
+.coinbtn:active{transform:scale(.965)!important;filter:none!important;box-shadow:inset 5px 5px 0 #b8792a,inset -3px -3px 0 #fff0a4,8px 8px 0 #080d17!important}
+.buy:active,.btn2:active,.tab:active,.reset:active{transform:scale(.97)!important;filter:none!important;box-shadow:inset 2px 2px 0 #080d17!important}
+.coinbtn.punch{animation:gentlePixelPress 115ms ease-out!important}
+@keyframes gentlePixelPress{0%{transform:scale(1)}45%{transform:scale(.955)}75%{transform:scale(1.012)}100%{transform:scale(1)}}
+.coinbtn:active .pixelcoin,.coinbtn.punch .pixelcoin{filter:none!important}
+</style>
