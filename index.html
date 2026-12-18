@@ -46,6 +46,23 @@ body{font-family:"Courier New",monospace;background-color:#101525;background-ima
 .toast{background:#222e4e;box-shadow:4px 4px 0 #080c16!important}
 .reset{border-radius:0!important;border:3px solid #67414c}
 @media(max-width:760px){.app{padding:15px 10px 28px}.card{padding:17px}.coinbtn{width:170px;height:170px}}
+
+/* button hitbox + sizing cleanup */
+button{box-sizing:border-box;font-family:monospace;line-height:1.2;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.buy,.btn2,.tab,.reset{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;white-space:normal}
+.buy{min-width:76px;border-width:3px!important;border-style:solid!important}
+.btn2{min-width:118px}
+.tab{min-height:48px;padding:10px 8px}
+.upgrade{align-items:center;min-height:88px}
+.uinfo{overflow-wrap:anywhere}
+.coinbtn{width:190px;height:190px;max-width:60vw;max-height:60vw;padding:0;display:grid;place-items:center;clip-path:none!important;background:transparent!important;border:0!important;box-shadow:none!important;transform:none;isolation:isolate}
+.coinbtn:before{content:"";position:absolute;inset:0;background:#ffdf68;clip-path:polygon(25% 0,75% 0,75% 6%,94% 6%,94% 25%,100% 25%,100% 75%,94% 75%,94% 94%,75% 94%,75% 100%,25% 100%,25% 94%,6% 94%,6% 75%,0 75%,0 25%,6% 25%,6% 6%,25% 6%);z-index:-1;border:5px solid #fff0a2}
+.pixelcoin{width:72%;height:72%;pointer-events:none;filter:drop-shadow(4px 4px 0 #8c4a17)}
+.coinbtn:hover{filter:brightness(1.05);transform:translateY(-2px)}
+.coinbtn:active{transform:translate(2px,2px) scale(.98);filter:brightness(.94)}
+.coinbtn:focus-visible{outline:3px solid #fff;outline-offset:8px}
+.buy:active,.btn2:active,.tab:active,.reset:active{transform:translate(2px,2px)!important;filter:brightness(.92)}
+@media(max-width:760px){.buy,.btn2,.tab,.reset{min-height:44px;padding:9px 10px}.buy{min-width:64px}.upgrade{min-height:82px}.coinbtn{width:170px;height:170px}}
 </style></head><body><div class="app">
 <header class="header"><div><div class="eyebrow">IDLE CLICKER · BUILD YOUR EMPIRE</div><div class="logo">CLICK <em>EMPIRE</em> 🪙</div></div><div class="wallet"><div class="walletbox"><span>보유 코인</span><b id="coins">0</b></div><div class="walletbox"><span>초당 수익</span><b id="cps">0</b></div><div class="walletbox"><span>클릭 수익</span><b id="cpc">1</b></div></div></header>
 <main class="main"><section class="card hero"><div class="rank" id="region">🌱 초원 개척자</div><h1>코인 채굴</h1><div class="balance" id="heroCoins">0 🪙</div><p class="hint">탭해서 코인을 모으고 제국을 확장하세요</p><button class="coinbtn" id="clickBtn" aria-label="코인 채굴"><svg class="pixelcoin" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1" width="8" height="1" fill="#fff4a6"/><rect x="2" y="2" width="12" height="1" fill="#fff4a6"/><rect x="1" y="4" width="14" height="8" fill="#ffcf43"/><rect x="2" y="3" width="12" height="1" fill="#ffe978"/><rect x="3" y="2" width="10" height="1" fill="#ffe978"/><rect x="2" y="12" width="12" height="1" fill="#d88924"/><rect x="4" y="13" width="8" height="1" fill="#b8661c"/><rect x="5" y="4" width="2" height="2" fill="#fff5b5"/><rect x="4" y="6" width="2" height="4" fill="#fff5b5"/><rect x="7" y="4" width="4" height="1" fill="#e5a12d"/><rect x="7" y="10" width="4" height="1" fill="#e5a12d"/></svg></button><div class="meter"><div class="meterhead"><span>제국 성장도</span><span id="progressText">0%</span></div><div class="bar"><div id="progress"></div></div><div class="meterhead"><span id="nextRegion">다음 지역까지 1,000</span><span id="levelText">Lv. 1</span></div></div><div class="notice" id="notice"></div></section>
@@ -68,6 +85,18 @@ let playerId=localStorage.getItem("clickEmpirePlayerId");
 if(!playerId){playerId=(crypto.randomUUID?crypto.randomUUID():"player-"+Date.now()+"-"+Math.random().toString(36).slice(2));localStorage.setItem("clickEmpirePlayerId",playerId)}
 let rankSyncTimer=null,rankSyncBusy=false;
 const fmt=n=>Math.floor(n).toLocaleString("ko-KR");
+
+let keySoundCtx=null;
+function playKeycapSound(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!keySoundCtx)keySoundCtx=new AC();if(keySoundCtx.state==="suspended")keySoundCtx.resume();
+  const t=keySoundCtx.currentTime;
+  const make=(freq,start,dur,vol,type)=>{const o=keySoundCtx.createOscillator(),g=keySoundCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t+start);g.gain.setValueAtTime(.0001,t+start);g.gain.exponentialRampToValueAtTime(vol,t+start+.003);g.gain.exponentialRampToValueAtTime(.0001,t+start+dur);o.connect(g);g.connect(keySoundCtx.destination);o.start(t+start);o.stop(t+start+dur+.01)};
+  make(1150,0,.025,.045,"square");make(720,.012,.045,.035,"triangle");make(180,.018,.035,.025,"square");
+ }catch(e){}
+}
+
 function calc(){s.facilityLevels=s.facilityLevels&&typeof s.facilityLevels==="object"?s.facilityLevels:{};mult=(1+s.rebirths*.5+s.pets*.1+s.multLevel*.2)*(1+s.boosts*.5);cpc=(1+s.clickLevel)*mult;const facilityIncome=facilityData.reduce((sum,f)=>{const lv=Math.max(0,Number(s.facilityLevels[f.region])||0);return sum+f.income*(lv>0?lv*Math.pow(1.08,lv-1):0)},0);const autoLv=Math.max(0,Number(s.autoLevel)||0);const droneIncome=autoLv>0?4*autoLv*Math.pow(1.15,autoLv-1):0;cps=(droneIncome+facilityIncome)*mult}
 function region(){let r=regions[0];regions.forEach(x=>{if(s.total>=x.need)r=x});return r}
 function save(){try{localStorage.setItem("clickEmpireSaveV2",JSON.stringify(s))}catch(e){}}
@@ -88,7 +117,7 @@ function buy(key){let u=items.find(x=>x.key===key);if(!u)return;let cost=Math.fl
 document.getElementById("facilityGrid").addEventListener("click",e=>{let b=e.target.closest("[data-facility]");if(!b)return;let i=Number(b.dataset.facility),f=facilityData.find(x=>x.region===i),lv=Number(s.facilityLevels[i])||0;if(!f)return;let cost=Math.floor(f.cost*Math.pow(1.75,lv));if(s.coins<cost)return toast("코인이 부족해요!");s.coins-=cost;s.facilityLevels[i]=lv+1;save();render();toast(f.name+" 강화 완료!")});
 document.getElementById("shop").addEventListener("click",e=>{let b=e.target.closest("[data-buy]");if(b)buy(b.dataset.buy);if(e.target.id==="boostBuy"){let c=2500*Math.pow(3,s.boosts);if(s.coins>=c){s.coins-=c;s.boosts++;save();render();toast("수익 부스트 강화!")}}if(e.target.id==="clickBoost"){let c=1200*Math.pow(2.3,s.boosts);if(s.coins>=c){s.coins-=c;s.clickLevel++;save();render();toast("클릭 보너스 획득!")}}});
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;render()}));
-document.getElementById("clickBtn").addEventListener("click",e=>{add(cpc);s.totalClicks++;let f=document.createElement("div");f.className="float";f.textContent="+"+fmt(cpc);f.style.left=e.clientX+"px";f.style.top=e.clientY+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),800);render();save();scheduleRankSync()});
+document.getElementById("clickBtn").addEventListener("click",e=>{playKeycapSound();add(cpc);s.totalClicks++;let f=document.createElement("div");f.className="float";f.textContent="+"+fmt(cpc);f.style.left=e.clientX+"px";f.style.top=e.clientY+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),800);render();save();scheduleRankSync()});
 document.getElementById("rebirthBtn").addEventListener("click",()=>{let n=100000*(s.rebirths+1);if(s.total<n)return;if(!confirm("코인과 강화 레벨을 초기화하고 영구 보너스를 얻을까요?"))return;s.rebirths++;s.coins=0;s.total=0;s.totalClicks=0;s.clickLevel=0;s.autoLevel=0;s.multLevel=0;s.pets=0;s.boosts=0;s.facilityLevels={};save();render();scheduleRankSync();toast("환생 성공! 모든 진행 상황이 초기화되고 영구 보너스를 획득했어요!")});
 document.getElementById("petBtn").addEventListener("click",()=>{let c=5000*Math.pow(2,s.pets);if(s.coins<c)return;s.coins-=c;s.pets++;save();render();toast("펫이 수익을 올려줘요!")});
 document.getElementById("resetBtn").addEventListener("click",()=>{if(!confirm("게임 진행을 완전히 초기화할까요?"))return;s={...BASE};save();render();toast("초기화 완료")});
